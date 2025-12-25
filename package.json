@@ -1,0 +1,74 @@
+{
+  "name": "git-diff",
+  "displayName": "Git Diff Explorer",
+  "description": "A VS Code extension to visualize and explore Git diff between branches",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "diff",
+    "comparison",
+    "branch",
+    "version control"
+  ],
+  "publisher": "vscode-git-diff",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vscode-git-diff/vscode-git-diff.git"
+  },
+  "homepage": "https://github.com/vscode-git-diff/vscode-git-diff/blob/main/README.md",
+  "bugs": {
+    "url": "https://github.com/vscode-git-diff/vscode-git-diff/issues"
+  },
+  "license": "MIT",
+  "activationEvents": [
+    "onCommand:gitDiffExplorer.open"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "git-diff.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "gitDiffExplorer.open",
+        "title": "Open Git Diff Explorer"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "watch:tsc-webview": "tsc --noEmit --watch --project tsconfig.webview.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "check-types-webview": "tsc --noEmit --project tsconfig.webview.json",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.107.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.48.1",
+    "eslint": "^9.39.1",
+    "esbuild": "^0.27.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

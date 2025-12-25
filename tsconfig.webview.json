@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "module": "ES2022",
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "sourceMap": true,
+    "rootDir": "src",
+    "strict": true,
+    "noEmit": true
+  },
+  "include": [
+    "src/webview.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".vscode-test",
+    "node_modules/@types/node"
+  ]
+}
