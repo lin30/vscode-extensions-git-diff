@@ -5,7 +5,7 @@ import * as fs from 'fs';
 
 export function activate(context: vscode.ExtensionContext) {
     console.log('Git Diff Explorer extension is activating...');
-    
+
     let disposable = vscode.commands.registerCommand('gitDiffExplorer.open', () => {
         console.log('Git Diff Explorer command triggered');
         const panel = vscode.window.createWebviewPanel(
@@ -15,6 +15,7 @@ export function activate(context: vscode.ExtensionContext) {
             {
                 enableScripts: true,
                 retainContextWhenHidden: true,
+                // VS Code 1.83.1 兼容的 localResourceRoots 配置
                 localResourceRoots: [
                     vscode.Uri.file(path.join(context.extensionPath, 'out')),
                     vscode.Uri.file(path.join(context.extensionPath, 'dist'))
